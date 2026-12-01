@@ -28,7 +28,13 @@
       "geometry": "lines",
       "about": "The line",
       "bytes": 139907,
-      "sha256": "sha256:851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c"
+      "sha256": "sha256:851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c",
+      "bbox": [
+        -180,
+        -85.609038,
+        180,
+        83.64513
+      ]
     },
     {
       "id": "ne-land-110m",
@@ -38,7 +44,13 @@
       "geometry": "polygons",
       "about": "Fill, land masks",
       "bytes": 138160,
-      "sha256": "sha256:9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9"
+      "sha256": "sha256:9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.64513
+      ]
     },
     {
       "id": "ne-ocean-110m",
@@ -48,7 +60,13 @@
       "geometry": "polygons",
       "about": "The complement; sea fill",
       "bytes": 117438,
-      "sha256": "sha256:5cf3eb6fb202ff7f1cc0b27b49235a05703687f6cd81e45115d4250aa15b8a76"
+      "sha256": "sha256:5cf3eb6fb202ff7f1cc0b27b49235a05703687f6cd81e45115d4250aa15b8a76",
+      "bbox": [
+        -180,
+        -85.609038,
+        180,
+        90
+      ]
     },
     {
       "id": "ne-geographic-lines-110m",
@@ -58,7 +76,13 @@
       "geometry": "lines",
       "about": "Equator, tropics, polar circles, International Date Line",
       "bytes": 60565,
-      "sha256": "sha256:c09c7883df618dfefb56fb37c349fedb38e7f926d5eb85d11648f33c8bdf5fbf"
+      "sha256": "sha256:c09c7883df618dfefb56fb37c349fedb38e7f926d5eb85d11648f33c8bdf5fbf",
+      "bbox": [
+        -180,
+        -89.999996,
+        180.003313,
+        89.999996
+      ]
     },
     {
       "id": "ne-admin-0-boundary-lines-land-110m",
@@ -68,7 +92,13 @@
       "geometry": "lines",
       "about": "Borders",
       "bytes": 340010,
-      "sha256": "sha256:d42479fd79552cca4eec7f85fcdca717a790d29ff06be7676f1af0568c6d3f7c"
+      "sha256": "sha256:d42479fd79552cca4eec7f85fcdca717a790d29ff06be7676f1af0568c6d3f7c",
+      "bbox": [
+        -140.99778,
+        -54.89681,
+        141.033852,
+        70.16419
+      ]
     },
     {
       "id": "ne-admin-0-countries-110m",
@@ -78,7 +108,13 @@
       "geometry": "polygons",
       "about": "Courtesy flag, VHF scheme, customs",
       "bytes": 838726,
-      "sha256": "sha256:6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+      "sha256": "sha256:6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.64513
+      ]
     },
     {
       "id": "ne-populated-places-110m",
@@ -88,7 +124,13 @@
       "geometry": "points",
       "about": "Labels",
       "bytes": 654324,
-      "sha256": "sha256:a86028b083182b68c7620fc6e1a8a47ee547cb9cd2fb62ccbb78bea786440899"
+      "sha256": "sha256:a86028b083182b68c7620fc6e1a8a47ee547cb9cd2fb62ccbb78bea786440899",
+      "bbox": [
+        -175.220564,
+        -41.292068,
+        179.216647,
+        64.143459
+      ]
     },
     {
       "id": "ne-lakes-110m",
@@ -98,7 +140,13 @@
       "geometry": "polygons",
       "about": "Inland context",
       "bytes": 36648,
-      "sha256": "sha256:eb02ecc86c82004fccbf979058bfabbbd6c2d07968c7844d38eb1c9152d2ffc9"
+      "sha256": "sha256:eb02ecc86c82004fccbf979058bfabbbd6c2d07968c7844d38eb1c9152d2ffc9",
+      "bbox": [
+        -124.953634,
+        -16.536406,
+        109.929807,
+        66.969298
+      ]
     },
     {
       "id": "ne-rivers-lake-centerlines-110m",
@@ -108,7 +156,13 @@
       "geometry": "lines",
       "about": "Inland context",
       "bytes": 38087,
-      "sha256": "sha256:55aa4497405afc07cdc931b7fbe062c4d6693ba2a550c0d24899953f5d507c8d"
+      "sha256": "sha256:55aa4497405afc07cdc931b7fbe062c4d6693ba2a550c0d24899953f5d507c8d",
+      "bbox": [
+        -135.313414,
+        -33.993584,
+        129.956027,
+        72.906506
+      ]
     },
     {
       "id": "ne-glaciated-areas-110m",
@@ -118,7 +172,13 @@
       "geometry": "polygons",
       "about": "Polar context",
       "bytes": 21720,
-      "sha256": "sha256:e61e3f45e22f087f861ac2fda6258fc15c849a216d74c27ccf0164eeafbd950a"
+      "sha256": "sha256:e61e3f45e22f087f861ac2fda6258fc15c849a216d74c27ccf0164eeafbd950a",
+      "bbox": [
+        -180,
+        -89.998899,
+        179.999949,
+        83.365067
+      ]
     },
     {
       "id": "ne-coastline-50m",
@@ -128,7 +188,13 @@
       "geometry": "lines",
       "about": "The line",
       "bytes": 1640858,
-      "sha256": "sha256:271f1c4c1908312bac6b29d158ea1356544beafc129f260005300913aa5ea283"
+      "sha256": "sha256:271f1c4c1908312bac6b29d158ea1356544beafc129f260005300913aa5ea283",
+      "bbox": [
+        -180,
+        -85.192188,
+        180,
+        83.599609
+      ]
     },
     {
       "id": "ne-land-50m",
@@ -138,7 +204,13 @@
       "geometry": "polygons",
       "about": "Fill, land masks",
       "bytes": 1636166,
-      "sha256": "sha256:e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b"
+      "sha256": "sha256:e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+      "bbox": [
+        -180,
+        -89.998926,
+        180,
+        83.599609
+      ]
     },
     {
       "id": "ne-ocean-50m",
@@ -148,7 +220,13 @@
       "geometry": "polygons",
       "about": "The complement; sea fill",
       "bytes": 1383426,
-      "sha256": "sha256:5b810162af4b20805838cfd766ef1a445c350cf6aafc8b589515daef30033adf"
+      "sha256": "sha256:5b810162af4b20805838cfd766ef1a445c350cf6aafc8b589515daef30033adf",
+      "bbox": [
+        -180,
+        -85.192188,
+        180,
+        90
+      ]
     },
     {
       "id": "ne-geographic-lines-50m",
@@ -158,7 +236,13 @@
       "geometry": "lines",
       "about": "Equator, tropics, polar circles, International Date Line",
       "bytes": 60564,
-      "sha256": "sha256:c74270a34cdc465e8c865642bf03ede9ef24ff4eb204b08ab7c66d735c20f559"
+      "sha256": "sha256:c74270a34cdc465e8c865642bf03ede9ef24ff4eb204b08ab7c66d735c20f559",
+      "bbox": [
+        -180,
+        -89.999996,
+        180.003313,
+        89.999996
+      ]
     },
     {
       "id": "ne-admin-0-boundary-lines-land-50m",
@@ -168,7 +252,13 @@
       "geometry": "lines",
       "about": "Borders",
       "bytes": 760189,
-      "sha256": "sha256:2faac4f6b34386f3d21b6e018cf151f241f00e5c936d44dd17d7d9bfb147fa48"
+      "sha256": "sha256:2faac4f6b34386f3d21b6e018cf151f241f00e5c936d44dd17d7d9bfb147fa48",
+      "bbox": [
+        -141.002136,
+        -55.114001,
+        145.940167,
+        70.064819
+      ]
     },
     {
       "id": "ne-admin-0-boundary-lines-maritime-indicator-50m",
@@ -178,7 +268,13 @@
       "geometry": "lines",
       "about": "The maritime boundaries Natural Earth draws",
       "bytes": 198113,
-      "sha256": "sha256:4720d2c8dc0ed170051bca681c9ba93babedc81c4a06e54fad369db7e0063413"
+      "sha256": "sha256:4720d2c8dc0ed170051bca681c9ba93babedc81c4a06e54fad369db7e0063413",
+      "bbox": [
+        -180,
+        -58.3753,
+        178.748294,
+        82.216997
+      ]
     },
     {
       "id": "ne-admin-0-countries-50m",
@@ -188,7 +284,13 @@
       "geometry": "polygons",
       "about": "Courtesy flag, VHF scheme, customs",
       "bytes": 3083490,
-      "sha256": "sha256:3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb"
+      "sha256": "sha256:3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "bbox": [
+        -180,
+        -89.998926,
+        180,
+        83.599609
+      ]
     },
     {
       "id": "ne-populated-places-50m",
@@ -198,7 +300,13 @@
       "geometry": "points",
       "about": "Labels",
       "bytes": 3350885,
-      "sha256": "sha256:da4662b7bbfeb897d02f228c5839131dce27acff5717630f91ccff4f67828ee7"
+      "sha256": "sha256:da4662b7bbfeb897d02f228c5839131dce27acff5717630f91ccff4f67828ee7",
+      "bbox": [
+        -175.220564,
+        -90,
+        179.216647,
+        78.220971
+      ]
     },
     {
       "id": "ne-urban-areas-50m",
@@ -208,7 +316,13 @@
       "geometry": "polygons",
       "about": "Built-up footprints of cities",
       "bytes": 1232325,
-      "sha256": "sha256:f134958140343a8e156d47805e4d0c362e244c194408c9d1a8e80e132fc67b48"
+      "sha256": "sha256:f134958140343a8e156d47805e4d0c362e244c194408c9d1a8e80e132fc67b48",
+      "bbox": [
+        -157.983995,
+        -46.268442,
+        174.970023,
+        69.351271
+      ]
     },
     {
       "id": "ne-lakes-50m",
@@ -218,7 +332,13 @@
       "geometry": "polygons",
       "about": "Inland context",
       "bytes": 876018,
-      "sha256": "sha256:d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52"
+      "sha256": "sha256:d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
+      "bbox": [
+        -165.898486,
+        -50.62002,
+        176.082715,
+        81.940332
+      ]
     },
     {
       "id": "ne-rivers-lake-centerlines-50m",
@@ -228,7 +348,13 @@
       "geometry": "lines",
       "about": "Inland context",
       "bytes": 827318,
-      "sha256": "sha256:f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51"
+      "sha256": "sha256:f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51",
+      "bbox": [
+        -165.243939,
+        -50.240137,
+        176.325806,
+        73.334904
+      ]
     },
     {
       "id": "ne-glaciated-areas-50m",
@@ -238,7 +364,13 @@
       "geometry": "polygons",
       "about": "Polar context",
       "bytes": 512453,
-      "sha256": "sha256:c7a097b4b8e0d360dc82c90ab20c34b78aa5939a5ec8ab157c18945938e9c0a7"
+      "sha256": "sha256:c7a097b4b8e0d360dc82c90ab20c34b78aa5939a5ec8ab157c18945938e9c0a7",
+      "bbox": [
+        -180.000015,
+        -89.998899,
+        180,
+        83.558673
+      ]
     },
     {
       "id": "ne-antarctic-ice-shelves-polys-50m",
@@ -248,7 +380,13 @@
       "geometry": "polygons",
       "about": "Polar context",
       "bytes": 131055,
-      "sha256": "sha256:fedf866d20e20e37d037fa19968b6d3022fbe5323fd8728527b0f0ddb547e790"
+      "sha256": "sha256:fedf866d20e20e37d037fa19968b6d3022fbe5323fd8728527b0f0ddb547e790",
+      "bbox": [
+        -180,
+        -85.192164,
+        179.999949,
+        -64.767933
+      ]
     },
     {
       "id": "ne-coastline-10m",
@@ -258,7 +396,13 @@
       "geometry": "lines",
       "about": "The line, finest",
       "bytes": 10110735,
-      "sha256": "sha256:6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6"
+      "sha256": "sha256:6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6",
+      "bbox": [
+        -180,
+        -85.221938,
+        180,
+        83.634101
+      ]
     },
     {
       "id": "ne-land-10m",
@@ -268,7 +412,13 @@
       "geometry": "polygons",
       "about": "Fill, land masks, finest",
       "bytes": 10157965,
-      "sha256": "sha256:1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+      "sha256": "sha256:1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.634101
+      ]
     },
     {
       "id": "ne-minor-islands-10m",
@@ -278,7 +428,13 @@
       "geometry": "polygons",
       "about": "The islands 50m drops",
       "bytes": 1320514,
-      "sha256": "sha256:8c933ca7a4760256bdc46408355706e39764b0fa01c160c28888b90b4faec29f"
+      "sha256": "sha256:8c933ca7a4760256bdc46408355706e39764b0fa01c160c28888b90b4faec29f",
+      "bbox": [
+        -179.957631,
+        -76.12184,
+        179.504649,
+        81.344835
+      ]
     },
     {
       "id": "ne-reefs-10m",
@@ -288,7 +444,13 @@
       "geometry": "lines",
       "about": "Hazards",
       "bytes": 460003,
-      "sha256": "sha256:4dcfb7cb57e7c04108df66ca0ac1bb4125b2b40b6bb45d7d2aa589bd4e46dc57"
+      "sha256": "sha256:4dcfb7cb57e7c04108df66ca0ac1bb4125b2b40b6bb45d7d2aa589bd4e46dc57",
+      "bbox": [
+        -180,
+        -29.984061,
+        180,
+        28.445189
+      ]
     },
     {
       "id": "ne-geographic-lines-10m",
@@ -298,7 +460,13 @@
       "geometry": "lines",
       "about": "Equator, tropics, polar circles, International Date Line",
       "bytes": 60564,
-      "sha256": "sha256:e0d96b65c4f08856096550db5e4507d2822f05fe1cc07aadb16ad5ccb3a948e7"
+      "sha256": "sha256:e0d96b65c4f08856096550db5e4507d2822f05fe1cc07aadb16ad5ccb3a948e7",
+      "bbox": [
+        -180,
+        -89.999996,
+        180.003313,
+        89.999996
+      ]
     },
     {
       "id": "ne-time-zones-10m",
@@ -308,7 +476,13 @@
       "geometry": "polygons",
       "about": "Local time from position",
       "bytes": 3527701,
-      "sha256": "sha256:aa52ab97e5f906693f31fe2e625c9d6be78a4e74fcd4142a7261235b355cacfe"
+      "sha256": "sha256:aa52ab97e5f906693f31fe2e625c9d6be78a4e74fcd4142a7261235b355cacfe",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        90.000206
+      ]
     },
     {
       "id": "ne-admin-0-boundary-lines-land-10m",
@@ -318,7 +492,13 @@
       "geometry": "lines",
       "about": "Borders",
       "bytes": 2284669,
-      "sha256": "sha256:74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a"
+      "sha256": "sha256:74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a",
+      "bbox": [
+        -141.005549,
+        -55.120924,
+        145.941018,
+        70.07531
+      ]
     },
     {
       "id": "ne-admin-0-boundary-lines-maritime-indicator-10m",
@@ -328,7 +508,13 @@
       "geometry": "lines",
       "about": "The maritime boundaries Natural Earth draws",
       "bytes": 284392,
-      "sha256": "sha256:9cfe9cb1e06431abb14ddb41412991cc9933402622e32a3e5739b6fa9cf1ef1a"
+      "sha256": "sha256:9cfe9cb1e06431abb14ddb41412991cc9933402622e32a3e5739b6fa9cf1ef1a",
+      "bbox": [
+        -180.000496,
+        -58.375883,
+        178.749321,
+        82.216885
+      ]
     },
     {
       "id": "ne-admin-0-disputed-areas-10m",
@@ -338,7 +524,13 @@
       "geometry": "polygons",
       "about": "Honesty on the borders layer",
       "bytes": 701323,
-      "sha256": "sha256:9cafef8b7dfb6b164dc58f218f981f4ace9f716f6c03795d4c62d1ac9f3d50f5"
+      "sha256": "sha256:9cafef8b7dfb6b164dc58f218f981f4ace9f716f6c03795d4c62d1ac9f3d50f5",
+      "bbox": [
+        -171.086537,
+        -59.472752,
+        172.059339,
+        80.832831
+      ]
     },
     {
       "id": "ne-ports-10m",
@@ -348,7 +540,13 @@
       "geometry": "points",
       "about": "Harbours",
       "bytes": 279075,
-      "sha256": "sha256:c5a5028f5187a5e1b9fe7f0fab99804a8be7482099a2365d404fb7e9dd6b5457"
+      "sha256": "sha256:c5a5028f5187a5e1b9fe7f0fab99804a8be7482099a2365d404fb7e9dd6b5457",
+      "bbox": [
+        -171.75795,
+        -54.809444,
+        179.309364,
+        78.226111
+      ]
     },
     {
       "id": "ne-antarctic-ice-shelves-polys-10m",
@@ -358,7 +556,13 @@
       "geometry": "polygons",
       "about": "Polar context",
       "bytes": 561580,
-      "sha256": "sha256:8f9bf62368695f5664b5fcd9bc0e2baea66da295aea014ce0e9cf510f209898d"
+      "sha256": "sha256:8f9bf62368695f5664b5fcd9bc0e2baea66da295aea014ce0e9cf510f209898d",
+      "bbox": [
+        -179.999989,
+        -85.222102,
+        180,
+        -64.524837
+      ]
     },
     {
       "id": "ne-geography-regions-elevation-points-10m",
@@ -368,7 +572,13 @@
       "geometry": "points",
       "about": "Named peaks with heights in metres",
       "bytes": 862686,
-      "sha256": "sha256:f98a16867867146ec4146d6d4b18c823eeedb2825947de666116cf9a4e3f43cb"
+      "sha256": "sha256:f98a16867867146ec4146d6d4b18c823eeedb2825947de666116cf9a4e3f43cb",
+      "bbox": [
+        -178.155202,
+        -85.710016,
+        179.203625,
+        83.327403
+      ]
     },
     {
       "id": "ne-geography-regions-polys-10m",
@@ -378,7 +588,13 @@
       "geometry": "polygons",
       "about": "Named mountain ranges, deserts, plateaus, island groups",
       "bytes": 5583870,
-      "sha256": "sha256:b7b26e50ea917d3696aec87f932def2bf5f890f5770e441d59c162c6f4c92a77"
+      "sha256": "sha256:b7b26e50ea917d3696aec87f932def2bf5f890f5770e441d59c162c6f4c92a77",
+      "bbox": [
+        -180,
+        -89.999933,
+        180,
+        83.979987
+      ]
     },
     {
       "id": "gshhg-land-h",

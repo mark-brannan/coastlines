@@ -53,7 +53,7 @@ test('--check never fetches: a missing file is reported, a disagreeing one throw
 });
 
 test('--refresh never reads data/: the fetched bytes re-pin the entry and are stored', async () => {
-  const pin = { id: 'ne.shp', bytes: 0, sha256: 'sha256:old' };
+  const pin = { id: 'ne.shp', format: 'shp', bytes: 0, sha256: 'sha256:old' };
   let read = 0;
   let written = null;
   const outcome = await syncEntry(pin, {
@@ -64,6 +64,37 @@ test('--refresh never reads data/: the fetched bytes re-pin the entry and are st
   });
   assert.equal(outcome, 'fetched');
   assert.equal(read, 0);
-  assert.deepEqual(pin, { id: 'ne.shp', bytes: stale.length, sha256: digest(stale) });
+  assert.deepEqual(pin, {
+    id: 'ne.shp',
+    format: 'shp',
+    bytes: stale.length,
+    sha256: digest(stale),
+  });
   assert.deepEqual(written, stale);
+});
+
+test("--refresh pins a GeoJSON file's bbox beside its bytes and sha256", async () => {
+  const geojson = new TextEncoder().encode(
+    JSON.stringify({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-10, 5],
+              [20, -3],
+            ],
+          },
+        },
+        { type: 'Feature', geometry: null },
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [170, 60] } },
+      ],
+    }),
+  );
+  const pin = { id: 'ne-coastline-50m', bytes: 0, sha256: 'sha256:old', bbox: [0, 0, 0, 0] };
+  await syncEntry(pin, { fetch: async () => geojson, write: async () => {}, refresh: true });
+  assert.deepEqual(pin.bbox, [-10, -3, 170, 60]);
+  assert.equal(pin.sha256, digest(geojson));
 });

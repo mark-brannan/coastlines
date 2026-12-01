@@ -31,11 +31,18 @@ const FIXTURE = {
   ],
 };
 
-/** A package root holding only data/<SMALL>.geojson, a small stand-in for the synced file. */
+const SHORT = 'ne-land-110m';
+
+/**
+ * A package root whose data/ holds a stand-in for SMALL, padded to its pinned length, and one
+ * for SHORT at the wrong length, as a half-finished sync would leave it.
+ */
 async function fixtureRoot() {
   const dir = await mkdtemp(join(tmpdir(), 'coastlines-plugin-'));
   await mkdir(join(dir, 'data'));
-  await writeFile(join(dir, 'data', `${SMALL}.geojson`), JSON.stringify(FIXTURE));
+  const text = JSON.stringify(FIXTURE);
+  await writeFile(join(dir, 'data', `${SMALL}.geojson`), text.padEnd(find(SMALL).bytes, ' '));
+  await writeFile(join(dir, 'data', `${SHORT}.geojson`), text);
   return pathToFileURL(`${dir}/`);
 }
 
@@ -95,6 +102,7 @@ test('listResources: every GeoJSON file, with provenance and url, no shapefile o
   assert.equal(list['gshhg-licence'], undefined);
   const small = list[SMALL];
   assert.equal(small.bytes, find(SMALL).bytes);
+  assert.deepEqual(small.bbox, find(SMALL).bbox);
   assert.equal(small.url, fileUrl(SMALL));
   assert.equal(small.provenance.sha256, find(SMALL).sha256);
   assert.equal(small.provenance.version, 'v5.1.2');
@@ -124,6 +132,17 @@ test('an id this package does not serve is rejected, never answered empty', asyn
   const methods = geojsonMethods({ root: await fixtureRoot() });
   await assert.rejects(methods.getResource('noaa-ne-coastline-50m'), /not a coastlines id/);
   await assert.rejects(methods.getResource('gshhg-land-h'), /not a coastlines id/);
+});
+
+test('a body whose file is not synced rejects without naming the install path', async () => {
+  const methods = geojsonMethods({ root: await fixtureRoot() });
+  await assert.rejects(methods.getResource('ne-coastline-50m'), (error) => {
+    assert.equal(
+      error.message,
+      'geojson/ne-coastline-50m: data/ne-coastline-50m.geojson not synced',
+    );
+    return true;
+  });
 });
 
 test('set and delete reject', async () => {
@@ -159,10 +178,10 @@ test('the streamed route sends the bytes with a sha256 ETag, then 304s', async (
   }
 });
 
-test('the streamed route 404s an unknown id and a file not synced', async () => {
+test('the streamed route 404s an unknown id, a missing file and one not at its pinned length', async () => {
   const { base, close } = await serve(streamFile({ root: await fixtureRoot() }));
   try {
-    for (const id of ['no-such-id', 'gshhg-land-h', LARGE]) {
+    for (const id of ['no-such-id', 'gshhg-land-h', LARGE, SHORT]) {
       const res = await fetch(`${base}/geojson/${id}`);
       assert.equal(res.status, 404, id);
       await res.text();
