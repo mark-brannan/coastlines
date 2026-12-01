@@ -145,6 +145,26 @@ test('a body whose file is not synced rejects without naming the install path', 
   });
 });
 
+test('a body whose file is not at its pinned length rejects as not synced, like the route', async () => {
+  const methods = geojsonMethods({ root: await fixtureRoot() });
+  await assert.rejects(
+    methods.getResource(SHORT),
+    /ne-land-110m: data\/ne-land-110m.geojson not synced/,
+  );
+});
+
+test('a body whose file cannot be read for another reason is not reported as not synced', async () => {
+  const root = await fixtureRoot();
+  // A directory where the file should be: reading it fails with EISDIR, not ENOENT.
+  await mkdir(new URL('data/ne-coastline-50m.geojson', root));
+  const methods = geojsonMethods({ root });
+  await assert.rejects(methods.getResource('ne-coastline-50m'), (error) => {
+    assert.match(error.message, /unreadable: EISDIR/);
+    assert.doesNotMatch(error.message, /not synced/);
+    return true;
+  });
+});
+
 test('set and delete reject', async () => {
   const methods = geojsonMethods();
   await assert.rejects(methods.setResource(SMALL, {}), /read-only/);
@@ -159,6 +179,7 @@ test('the streamed route sends the bytes with a sha256 ETag, then 304s', async (
     const first = await fetch(`${base}/geojson/${SMALL}`);
     assert.equal(first.status, 200);
     assert.equal(first.headers.get('content-type'), 'application/geo+json');
+    assert.equal(first.headers.get('cache-control'), 'private, no-cache');
     assert.equal(Number(first.headers.get('content-length')), bytes.length);
     const etag = first.headers.get('etag');
     assert.equal(etag, `"${find(SMALL).sha256.slice('sha256:'.length)}"`);
