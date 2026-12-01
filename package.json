@@ -1,7 +1,7 @@
 {
   "name": "coastlines",
   "version": "0.0.14-alpha.0",
-  "description": "Natural Earth geography on a boat, installed rather than fetched: the marine catalogue at three scales, byte-for-byte as published, sha256-pinned, as plain GeoJSON today and a Signal K resource provider next",
+  "description": "Natural Earth geography on a boat, installed rather than fetched: the marine catalogue at three scales, byte-for-byte as published, sha256-pinned, as plain GeoJSON and as a Signal K resource provider",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -12,6 +12,7 @@
     "./catalogue.json": "./catalogue.json",
     "./provider": "./lib/provider.js",
     "./acquire": "./lib/acquire.js",
+    "./plugin": "./lib/plugin.js",
     "./data/*": "./data/*.geojson",
     "./data/*.shp": "./data/*.shp",
     "./data/*.txt": "./data/*.txt",
@@ -44,8 +45,10 @@
     "geojson",
     "natural-earth",
     "marine",
-    "signalk"
+    "signalk",
+    "signalk-node-server-plugin"
   ],
+  "signalk-plugin-enabled-by-default": true,
   "license": "MIT AND LGPL-3.0-or-later",
   "author": "Mark Brannan",
   "repository": {

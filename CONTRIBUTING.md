@@ -2,7 +2,7 @@
 
 Thanks for looking. coastlines puts Natural Earth geography on a boat: the
 marine catalogue at three scales, byte for byte as published, as plain
-GeoJSON today and as a Signal K resource provider next.
+GeoJSON and as a Signal K resource provider.
 
 ## Which repository
 
