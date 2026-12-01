@@ -2,7 +2,7 @@
 
 Thanks for looking. coastlines puts Natural Earth geography on a boat: the
 marine catalogue at three scales, byte for byte as published, as plain
-GeoJSON today and as a Signal K resource provider next.
+GeoJSON and as a Signal K resource provider.
 
 ## Which repository
 
@@ -28,7 +28,7 @@ npm run sync      # fetches the pinned release into data/ (45 MB, ~15 s)
 npm test          # now also verifies every file
 ```
 
-Node 20 or newer. No runtime dependencies. The one devDependency,
+Node 20.19 or newer (Signal K loads the plugin with `require()`, which reads ESM from there on). No runtime dependencies. The one devDependency,
 `@napi-rs/canvas`, is only for `npm run build:sheet`, which draws the README's
 layer sheet; `npm install` is optional otherwise.
 
