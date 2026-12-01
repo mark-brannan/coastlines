@@ -118,6 +118,13 @@ test('getResource under the cap is the file as parsed JSON, and a property path 
   await assert.rejects(methods.getResource(SMALL, 'features.9'), /no features\.9/);
 });
 
+test('a property path walks own properties only, never the prototype chain', async () => {
+  const methods = geojsonMethods({ root: await fixtureRoot() });
+  for (const path of ['constructor', '__proto__', 'toString', 'features.constructor']) {
+    await assert.rejects(methods.getResource(SMALL, path), /no /, path);
+  }
+});
+
 test('getResource over the cap is the descriptor, and reads no file', async () => {
   assert.ok(find(LARGE).bytes > BODY_CAP);
   const methods = geojsonMethods({ root: await fixtureRoot() });
@@ -207,6 +214,22 @@ test('the streamed route 404s an unknown id, a missing file and one not at its p
       assert.equal(res.status, 404, id);
       await res.text();
     }
+  } finally {
+    await close();
+  }
+});
+
+test('the streamed route reports a stat fault other than a missing file as itself', async () => {
+  // A file where data/ should be: stat fails with ENOTDIR, not ENOENT.
+  const dir = await mkdtemp(join(tmpdir(), 'coastlines-plugin-'));
+  await writeFile(join(dir, 'data'), '');
+  const { base, close } = await serve(streamFile({ root: pathToFileURL(`${dir}/`) }));
+  try {
+    const res = await fetch(`${base}/geojson/${SMALL}`);
+    assert.equal(res.status, 500);
+    const text = await res.text();
+    assert.match(text, /unreadable: ENOTDIR/);
+    assert.doesNotMatch(text, /not synced/);
   } finally {
     await close();
   }
