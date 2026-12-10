@@ -4,6 +4,7 @@ import { access, readFile } from 'node:fs/promises';
 import { manifest, format, localUrl } from '../lib/catalogue.js';
 import { verify } from '../lib/verify.js';
 import { shapefilePolygons, signedArea } from '../lib/shapefile.js';
+import { bboxOf } from '../lib/bbox.js';
 
 // Needs data/, which `npm run sync` fetches. Without it every test here skips
 // rather than fails: `npm test` passes offline, and the sync job in CI is
@@ -77,6 +78,7 @@ for (const entry of manifest.files.filter((entry) => format(entry) === 'geojson'
     const collection = JSON.parse(new TextDecoder().decode(bytes));
     assert.equal(collection.type, 'FeatureCollection');
     assert.ok(collection.features.length > 0);
+    assert.deepEqual(entry.bbox, bboxOf(collection), "the pinned bbox is the file's");
     for (const feature of collection.features) {
       if (feature.geometry === null) continue; // Natural Earth ships a few empty features
       assert.ok(

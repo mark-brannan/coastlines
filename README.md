@@ -7,7 +7,7 @@
 Natural Earth geography on a boat, installed rather than fetched. One
 package holds the marine catalogue at all three scales, byte for byte as
 Natural Earth published it, sha256-pinned, as plain GeoJSON. A browser page
-imports a file; a Signal K plugin (next) serves the same files to every
+imports a file; a Signal K plugin serves the same files to every
 chart plotter and plugin on the boat, so nobody ships the same coastline
 twice.
 
@@ -47,10 +47,11 @@ flowchart LR
   C -->|geojson, in-process| P[other plugins:<br>time zone, courtesy flag]
 ```
 
-The plugin faces, `charts` and `geojson`, are the next work item; the
-design is written up in [#17](https://github.com/mark-brannan/coastlines/issues/17).
-This release is the data and the authored styles, which the demo already
-draws.
+Installed on a Signal K server, the package is a plugin, on by default:
+`/signalk/v2/api/resources/geojson/<id>` is the file, or past 5 MB its entry,
+whose `url` streams it; that route checks only the file's length against the pin and trusts
+the sync-time hash check for the rest. The `charts` face is the next work item; the design is
+written up in [#17](https://github.com/mark-brannan/coastlines/issues/17).
 
 ## The catalogue
 

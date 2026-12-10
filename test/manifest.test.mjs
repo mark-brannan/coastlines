@@ -95,6 +95,13 @@ test('GSHHG ships the h land polygons and the two notices the licence makes trav
   assert.deepEqual(atScale('h'), [land]);
 });
 
+test('every GeoJSON entry pins its bbox, west south east north', () => {
+  for (const entry of manifest.files.filter((e) => format(e) === 'geojson')) {
+    const [w, s, e, n] = entry.bbox ?? [];
+    assert.ok(w < e && s < n, `${entry.id}: bbox ${entry.bbox}`);
+  }
+});
+
 test('every entry promises exact bytes', () => {
   for (const entry of manifest.files) {
     assert.ok(Number.isInteger(entry.bytes) && entry.bytes > 0, entry.id);
