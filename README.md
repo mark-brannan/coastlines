@@ -49,7 +49,8 @@ flowchart LR
 
 Installed on a Signal K server, the package is a plugin, on by default:
 `/signalk/v2/api/resources/geojson/<id>` is the file, or past 5 MB its entry,
-whose `url` streams it. The `charts` face is the next work item; the design is
+whose `url` streams it; that route checks only the file's length against the pin and trusts
+the sync-time hash check for the rest. The `charts` face is the next work item; the design is
 written up in [#17](https://github.com/mark-brannan/coastlines/issues/17).
 
 ## The catalogue

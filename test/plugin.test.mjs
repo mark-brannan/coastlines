@@ -1,7 +1,7 @@
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { access, mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -37,8 +37,17 @@ const SHORT = 'ne-land-110m';
  * A package root whose data/ holds a stand-in for SMALL, padded to its pinned length, and one
  * for SHORT at the wrong length, as a half-finished sync would leave it.
  */
-async function fixtureRoot() {
+/** Every temp dir a test makes, removed once the file's tests are done. */
+const tempDirs = [];
+const tempDir = async () => {
   const dir = await mkdtemp(join(tmpdir(), 'coastlines-plugin-'));
+  tempDirs.push(dir);
+  return dir;
+};
+after(() => Promise.all(tempDirs.map((dir) => rm(dir, { recursive: true, force: true }))));
+
+async function fixtureRoot() {
+  const dir = await tempDir();
   await mkdir(join(dir, 'data'));
   const text = JSON.stringify(FIXTURE);
   await writeFile(join(dir, 'data', `${SMALL}.geojson`), text.padEnd(find(SMALL).bytes, ' '));
@@ -221,7 +230,7 @@ test('the streamed route 404s an unknown id, a missing file and one not at its p
 
 test('the streamed route reports a stat fault other than a missing file as itself', async () => {
   // A file where data/ should be: stat fails with ENOTDIR, not ENOENT.
-  const dir = await mkdtemp(join(tmpdir(), 'coastlines-plugin-'));
+  const dir = await tempDir();
   await writeFile(join(dir, 'data'), '');
   const { base, close } = await serve(streamFile({ root: pathToFileURL(`${dir}/`) }));
   try {
