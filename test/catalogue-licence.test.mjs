@@ -48,6 +48,7 @@ test('every catalogue record draws on one source whose licence it carries', () =
 test('several files from one source are fine', () => {
   const multi = records.filter((r) => r.provenance.upstream.length > 1);
   assert.ok(multi.length > 0, 'the catalogue has a record joining several files');
+  for (const r of multi) assert.deepEqual(problems(r), []);
 });
 
 test('a record mixing Natural Earth and GSHHG fails', () => {
@@ -72,7 +73,7 @@ test('a record mixing Natural Earth and GSHHG fails', () => {
 });
 
 test('a licence that does not match its host fails, and an unknown host fails', () => {
-  const upstream = records[0].provenance.upstream;
+  const upstream = records[0].provenance.upstream.slice(0, 1);
   assert.equal(problems({ id: 'x', provenance: { upstream, licence: 'MIT' } }).length, 1);
   const unknown = {
     id: 'y',
