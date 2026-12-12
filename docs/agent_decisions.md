@@ -96,3 +96,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261201t084049z
 - geojson streamed route: Cache-Control public, no-cache with the sha256 as a strong ETag; list entries carry no bbox; only GeoJSON files are served under geojson. Undo: add a max-age; compute bbox at start; widen served() ([#70](https://github.com/mark-brannan/coastlines/pull/70))
+
+### 20261212t133820z
+- coastlines stream route registered with router.access('readonly'), plain get fallback below signalk-server 2.38.0 Undo: revert ([#75](https://github.com/mark-brannan/coastlines/pull/75))
