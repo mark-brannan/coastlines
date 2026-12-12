@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.15-alpha.0](https://github.com/mark-brannan/coastlines/compare/v0.0.14-alpha.0...v0.0.15-alpha.0) (2026-12-12)
+
+
+### Added
+
+* **plugin:** serve the catalogue as geojson resources ([#70](https://github.com/mark-brannan/coastlines/issues/70)) ([d1c4c75](https://github.com/mark-brannan/coastlines/commit/d1c4c750cd65bd029e4b9e04cee6de478e511c24))
+
+
+### Fixed
+
+* **demo:** load a hidden chart's files on its first tick ([#76](https://github.com/mark-brannan/coastlines/issues/76)) ([c650003](https://github.com/mark-brannan/coastlines/commit/c650003764a1b6367f52a33e51b826106e165f5c))
+* **plugin:** let read-only users stream the large files ([#75](https://github.com/mark-brannan/coastlines/issues/75)) ([80e30a8](https://github.com/mark-brannan/coastlines/commit/80e30a8f6be3f30d8185cccc2d92e16adda80f0f))
+
 ## [0.0.14-alpha.0](https://github.com/mark-brannan/coastlines/compare/v0.0.13-alpha.0...v0.0.14-alpha.0) (2026-11-04)
 
 
