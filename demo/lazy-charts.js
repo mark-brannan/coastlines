@@ -32,7 +32,8 @@ export function lazyCharts(map, charts, loadPart) {
     if (!adding.has(chart.id)) {
       const pending = (async () => {
         const part = await loadPart(chart);
-        const above = charts.slice(charts.indexOf(chart) + 1).find((later) => added.has(later.id));
+        const index = charts.findIndex((entry) => entry.id === chart.id);
+        const above = charts.slice(index + 1).find((later) => added.has(later.id));
         const before = above && added.get(above.id)[0];
         for (const [id, source] of Object.entries(part.sources)) map.addSource(id, source);
         for (const layer of part.layers) {
