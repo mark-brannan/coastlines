@@ -1,83 +1,48 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
+import { band, catalogue, drift } from '../lib/bands.js';
 
-const require = createRequire(import.meta.url);
-const records = require('../catalogue.json');
+// The licence rules live in drift(): each record draws on one source, and carries that source's
+// licence. These tests change a record, ask drift(), and put the record back.
 
-// One row per upstream source: where its files live, and the one licence they carry.
-// A new source arrives with its own row; an unknown host fails.
-const SOURCES = [
-  {
-    name: 'Natural Earth',
-    prefix: 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/',
-    licence: 'public domain',
-  },
-  {
-    name: 'GSHHG',
-    prefix: 'https://github.com/mark-brannan/coastlines/releases/download/data-gshhg-',
-    licence: 'LGPL-3.0-or-later',
-  },
-];
-
-const sourceOf = (url) => SOURCES.find((s) => url.startsWith(s.prefix));
-
-// Returns the problems with one record, empty when its upstreams agree with its licence.
-const problems = (r) => {
-  const out = [];
-  const seen = new Set();
-  for (const url of r.provenance.upstream) {
-    const source = sourceOf(url);
-    if (!source) {
-      out.push(`${r.id}: unknown upstream ${url}`);
-      continue;
-    }
-    seen.add(source.name);
-    if (source.licence !== r.provenance.licence)
-      out.push(`${r.id}: ${source.name} is ${source.licence}, record says ${r.provenance.licence}`);
+/** Drift after `change` is made to a record, the change undone afterwards. */
+function driftWith(id, field, change) {
+  const record = band(id);
+  const was = structuredClone(record[field]);
+  change(record);
+  try {
+    return drift().join('\n');
+  } finally {
+    record[field] = was;
   }
-  if (seen.size > 1) out.push(`${r.id}: mixes sources ${[...seen].sort().join(' and ')}`);
-  return out;
-};
+}
 
 test('every catalogue record draws on one source whose licence it carries', () => {
-  assert.ok(records.length > 0);
-  for (const r of records) assert.deepEqual(problems(r), []);
+  assert.ok(catalogue.length > 0);
+  assert.deepEqual(drift(), []);
 });
 
 test('several files from one source are fine', () => {
-  const multi = records.filter((r) => r.provenance.upstream.length > 1);
+  const multi = catalogue.filter((r) => r.provenance.upstream.length > 1);
   assert.ok(multi.length > 0, 'the catalogue has a record joining several files');
-  for (const r of multi) assert.deepEqual(problems(r), []);
+  assert.deepEqual(drift(), []);
 });
 
 test('a record mixing Natural Earth and GSHHG fails', () => {
-  const ne = records.find((r) => sourceOf(r.provenance.upstream[0])?.name === 'Natural Earth');
-  const gshhg = records.find((r) => sourceOf(r.provenance.upstream[0])?.name === 'GSHHG');
-  const mixed = {
-    id: 'fixture-mixed',
-    provenance: {
-      upstream: [ne.provenance.upstream[0], gshhg.provenance.upstream[0]],
-      licence: ne.provenance.licence,
-    },
-  };
-  const found = problems(mixed);
-  assert.ok(
-    found.some((p) => /mixes sources GSHHG and Natural Earth/.test(p)),
-    found.join('\n'),
-  );
-  assert.ok(
-    found.some((p) => /GSHHG is LGPL-3.0-or-later/.test(p)),
-    found.join('\n'),
+  const found = driftWith('gshhg-h-land', 'inputs', (r) => r.inputs.push('ne-land-10m'));
+  assert.match(found, /gshhg-h-land: built from 2 sources/);
+});
+
+test('a licence that does not match its source fails', () => {
+  assert.match(
+    driftWith('ne-10m-land', 'provenance', (r) => (r.provenance.licence = 'MIT')),
+    /ne-10m-land: licence MIT is not ne's public domain/,
   );
 });
 
-test('a licence that does not match its host fails, and an unknown host fails', () => {
-  const upstream = records[0].provenance.upstream.slice(0, 1);
-  assert.equal(problems({ id: 'x', provenance: { upstream, licence: 'MIT' } }).length, 1);
-  const unknown = {
-    id: 'y',
-    provenance: { upstream: ['https://example.com/a.shp'], licence: 'MIT' },
-  };
-  assert.match(problems(unknown)[0], /unknown upstream/);
+test('an unknown upstream host fails', () => {
+  const found = driftWith('ne-10m-land', 'provenance', (r) => {
+    r.provenance.upstream = ['https://example.com/a.shp'];
+  });
+  assert.match(found, /ne-10m-land: upstream differs from its inputs/);
 });
