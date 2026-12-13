@@ -15,7 +15,13 @@ await rm(site, { recursive: true, force: true });
 await mkdir(new URL('data/', site), { recursive: true });
 await mkdir(new URL('styles/', site), { recursive: true });
 
-for (const file of ['demo/index.html', 'demo/map.js', 'charts.json', 'manifest.json']) {
+for (const file of [
+  'demo/index.html',
+  'demo/map.js',
+  'demo/lazy-charts.js',
+  'charts.json',
+  'manifest.json',
+]) {
   await cp(new URL(file, root), new URL(file.replace(/^demo\//, ''), site));
 }
 let bytes = 0;

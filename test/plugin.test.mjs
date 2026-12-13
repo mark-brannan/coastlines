@@ -90,7 +90,25 @@ test('start registers one read-only geojson provider; stop leaves nothing to und
   instance.stop();
 });
 
-test('the router gets the streamed route the descriptors point at', () => {
+test('the streamed route is registered readonly where the server offers router.access', () => {
+  const routes = [];
+  const levels = [];
+  plugin({}).registerWithRouter({
+    access: (level) => {
+      levels.push(level);
+      return { get: (path, handler) => routes.push({ path, handler, level }) };
+    },
+    get: () => assert.fail('a server with access() must not get the admin-only plain route'),
+  });
+  assert.deepEqual(levels, ['readonly']);
+  assert.deepEqual(
+    routes.map((r) => [r.path, r.level]),
+    [['/geojson/:id', 'readonly']],
+  );
+  assert.equal(typeof routes[0].handler, 'function');
+});
+
+test('below signalk-server 2.38.0, with no router.access, the route falls back to a plain get', () => {
   const routes = [];
   plugin({}).registerWithRouter({ get: (path, handler) => routes.push({ path, handler }) });
   assert.deepEqual(

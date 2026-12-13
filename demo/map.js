@@ -1,46 +1,26 @@
 // The Pages demo: one MapLibre map, the three default charts as toggles. Each
 // chart's style is the file the plugin serves; here its one vector source is
 // replaced with a GeoJSON source per layer, which is the only change, so what
-// the page shows is the style as authored.
+// the page shows is the style as authored. A chart joins the map, and its files
+// are fetched, the first time it is ticked.
+import { geojsonPart, lazyCharts } from './lazy-charts.js';
 
 const charts = await (await fetch('charts.json')).json();
 const DEFAULT_ON = new Set(['ne-50m']);
 
-/** A chart's style, every layer re-pointed at its GeoJSON file. */
-async function geojsonStyle(chart) {
-  const style = await (await fetch(`styles/${chart.id}.json`)).json();
-  const sources = {};
-  const layers = style.layers.map((layer) => {
-    const cut = chart.layers.find((entry) => entry.name === layer['source-layer']);
-    const source = `${chart.id}:${cut.id}`;
-    sources[source] = { type: 'geojson', data: `data/${cut.id}.geojson` };
-    const { 'source-layer': _dropped, ...rest } = layer;
-    return {
-      ...rest,
-      id: `${chart.id}:${layer.id}`,
-      source,
-      layout: {
-        ...(layer.layout ?? {}),
-        visibility: DEFAULT_ON.has(chart.id) ? 'visible' : 'none',
-      },
-    };
-  });
-  return { sources, layers };
-}
+const loadPart = async (chart) =>
+  geojsonPart(chart, await (await fetch(`styles/${chart.id}.json`)).json());
 
-const parts = await Promise.all(charts.map(geojsonStyle));
 const map = new maplibregl.Map({
   container: 'map',
   center: [-5, 45],
   zoom: 3,
-  style: {
-    version: 8,
-    sources: Object.assign({}, ...parts.map((part) => part.sources)),
-    layers: parts.flatMap((part) => part.layers),
-  },
+  style: { version: 8, sources: {}, layers: [] },
   attributionControl: { customAttribution: 'Natural Earth' },
 });
 map.addControl(new maplibregl.NavigationControl());
+const show = lazyCharts(map, charts, loadPart);
+const loaded = new Promise((resolve) => map.on('load', resolve));
 
 const panel = document.getElementById('charts');
 for (const chart of charts) {
@@ -48,12 +28,10 @@ for (const chart of charts) {
   const box = document.createElement('input');
   box.type = 'checkbox';
   box.checked = DEFAULT_ON.has(chart.id);
-  box.addEventListener('change', () => {
-    for (const layer of map.getStyle().layers) {
-      if (layer.id.startsWith(`${chart.id}:`))
-        map.setLayoutProperty(layer.id, 'visibility', box.checked ? 'visible' : 'none');
-    }
-  });
+  const toggle = () =>
+    loaded.then(() => show(chart, box.checked)).catch((error) => console.error(chart.id, error));
+  box.addEventListener('change', toggle);
+  if (box.checked) toggle();
   label.append(
     box,
     ` ${chart.name} `,
