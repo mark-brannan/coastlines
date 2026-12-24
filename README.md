@@ -167,7 +167,7 @@ const chart = provider({ read });
 for await (const f of chart.features(view, 'land')) {
   // a GeoJSON Feature; a Polygon keeps its holes: coordinates = [outer, ...holes]
 }
-chart.rings(view, 'coastline'); // async iterable of rings, outer and holes flattened
+chart.lines(view, 'coastline'); // async iterable of lines, open or closed; a polygon gives its rings
 chart.polygons(view, 'land'); // async iterable of polygons, each [outer, ...holes]
 chart.loaded(view, 'land'); // true when drawing fetches nothing
 chart.pending(view, 'land'); // { band, cells, bytes } a draw would fetch
@@ -175,7 +175,7 @@ chart.bandFor(view, 'land'); // sync: the band's id, the whole file's id, or nul
 ```
 
 `layer` is one of the catalogue's layers, `coastline`, `land`, `lakes` or `water`, or `lakeshore`,
-the lake shores from the `lakes` cells (nothing below the lake bands). `rings` and `polygons` are
+the lake shores from the `lakes` cells (nothing below the lake bands). `lines` and `polygons` are
 built on `features`.
 
 A Feature from a band's cells carries what the cutter knew about the whole it is a piece of:
@@ -190,6 +190,8 @@ A Feature from a band's cells carries what the cutter knew about the whole it is
 **Deprecated:** the `kind` option of `provider({ read, kind })` (`'coast'`, `'land'`). It still
 works, maps to `layer` (`'coastline'`, `'land'`) as the default for calls that name none, and
 warns once. Name the layer on each call instead.
+
+**Deprecated:** `rings`, the old name of `lines`, still works, and warns once.
 
 ## The charts
 
