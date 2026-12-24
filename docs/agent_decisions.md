@@ -99,3 +99,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261212t133820z
 - coastlines stream route registered with router.access('readonly'), plain get fallback below signalk-server 2.38.0 Undo: revert ([#75](https://github.com/mark-brannan/coastlines/pull/75))
+
+### 20261224t031021z
+- rings() warns when called, not on first iteration, as held and cost do tracePath in lib/draw.js keeps its rings parameter: private, outside this change Undo: revert ([#79](https://github.com/mark-brannan/coastlines/pull/79))
