@@ -83,26 +83,26 @@ test('a view whose scale is the 512 px world is zoom 0, and each halving one zoo
   assert.ok(Math.abs(zoomOf(north) - 10) < 1e-9, 'at 60N a metre is two at the equator');
 });
 
-test('rings are an async iterable, the shape a drawing port pulls', () => {
+test('lines are an async iterable, the shape a drawing port pulls', () => {
   const { read } = source(sites());
-  const rings = provider({ read }).rings(viewAt(11, GENOA));
-  assert.equal(typeof rings[Symbol.asyncIterator], 'function');
+  const lines = provider({ read }).lines(viewAt(11, GENOA));
+  assert.equal(typeof lines[Symbol.asyncIterator], 'function');
 });
 
 test('a close view draws from the finest band it has passed, over the cells near its frame', async () => {
   const { read, asked } = source(sites());
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(11, GENOA))), ['h 8_44', 'h 9_44']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(11, GENOA))), ['h 8_44', 'h 9_44']);
   assert.ok(!asked.includes('geo/h/30_30.json'), 'a cell far from the frame is not read');
 });
 
 test('a band edge is passed, not reached', async () => {
   const { read } = source(sites());
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(10, GENOA))), ['10m']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(10, GENOA))), ['10m']);
 });
 
 test('a view short of every band draws the whole file', async () => {
   const { read, asked } = source(sites());
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(5, GENOA))), ['50m']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(5, GENOA))), ['50m']);
   assert.deepEqual(asked, ['data/ne-coastline-50m.geojson']);
 });
 
@@ -110,14 +110,14 @@ test('a band with a cell it cannot read gives the whole view to the band below',
   const files = sites();
   delete files['geo/h/9_44.json'];
   const { read } = source(files);
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(11, GENOA))), ['10m']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(11, GENOA))), ['10m']);
 });
 
 test('a band whose index cannot be read is skipped', async () => {
   const files = sites();
   delete files['geo/h/index.json'];
   const { read } = source(files);
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(11, GENOA))), ['10m']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(11, GENOA))), ['10m']);
 });
 
 test('with no band to stand on, the view falls to the whole file', async () => {
@@ -125,7 +125,7 @@ test('with no band to stand on, the view falls to the whole file', async () => {
   delete files['geo/h/9_44.json'];
   delete files['geo/10m/1_8.json'];
   const { read } = source(files);
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(11, GENOA))), ['50m']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(11, GENOA))), ['50m']);
 });
 
 test('a cell that failed is asked for again by the next view', async () => {
@@ -134,9 +134,9 @@ test('a cell that failed is asked for again by the next view', async () => {
   delete files['geo/h/9_44.json'];
   const { read } = source(files);
   const p = provider({ read });
-  await tags(p.rings(viewAt(11, GENOA)));
+  await tags(p.lines(viewAt(11, GENOA)));
   files['geo/h/9_44.json'] = saved;
-  assert.deepEqual(await tags(p.rings(viewAt(11, GENOA))), ['h 8_44', 'h 9_44']);
+  assert.deepEqual(await tags(p.lines(viewAt(11, GENOA))), ['h 8_44', 'h 9_44']);
 });
 
 test('an index that failed is asked for again by the next view', async () => {
@@ -145,15 +145,15 @@ test('an index that failed is asked for again by the next view', async () => {
   delete files['geo/h/index.json'];
   const { read } = source(files);
   const p = provider({ read });
-  assert.deepEqual(await tags(p.rings(viewAt(11, GENOA))), ['10m']);
+  assert.deepEqual(await tags(p.lines(viewAt(11, GENOA))), ['10m']);
   files['geo/h/index.json'] = saved;
-  assert.deepEqual(await tags(p.rings(viewAt(11, GENOA))), ['h 8_44', 'h 9_44']);
+  assert.deepEqual(await tags(p.lines(viewAt(11, GENOA))), ['h 8_44', 'h 9_44']);
 });
 
 test('a frame across the antimeridian reads the cells on the far side', async () => {
   const { read } = source(sites());
   const pacific = { lonMin: 178, lonMax: 182, latMin: 1, latMax: 2 };
-  assert.deepEqual(await tags(provider({ read }).rings(viewAt(9.5, pacific))), ['10m past 180']);
+  assert.deepEqual(await tags(provider({ read }).lines(viewAt(9.5, pacific))), ['10m past 180']);
 });
 
 test('loaded and pending say what a view would fetch, and drawing it fetches it', async () => {
@@ -163,7 +163,7 @@ test('loaded and pending say what a view would fetch, and drawing it fetches it'
   assert.equal(await p.loaded(view), false);
   // two cells at gshhg-h-land's measured bytesPerCell (catalogue.json)
   assert.deepEqual(await p.pending(view), { band: 'gshhg-h-land', cells: 2, bytes: 2 * 3717 });
-  await tags(p.rings(view));
+  await tags(p.lines(view));
   assert.equal(await p.loaded(view), true);
   assert.deepEqual(await p.pending(view), { band: 'gshhg-h-land', cells: 0, bytes: 0 });
   const far = viewAt(5, GENOA);
@@ -188,6 +188,33 @@ test('held and cost still answer as loaded and pending, warning once each', asyn
   assert.equal(warnings.length, 2);
 });
 
+test('lines yields an open line as it is', async () => {
+  const open = [
+    [8, 44, 'open'],
+    [9, 45, 'open'],
+  ];
+  const files = sites();
+  files['geo/h/8_44.json'] = { land: [], coast: [open] };
+  files['geo/h/9_44.json'] = { land: [], coast: [] };
+  const { read } = source(files);
+  const out = [];
+  for await (const line of provider({ read }).lines(viewAt(11, GENOA))) out.push(line);
+  assert.deepEqual(out, [open]);
+});
+
+test('the old name rings still yields the same lines, and warns once', async (t) => {
+  // a fresh copy of the module, its warn-once memory empty
+  const { provider } = await import('../lib/provider.js?rings');
+  const warn = t.mock.method(console, 'warn', () => {});
+  const { read } = source(sites());
+  const p = provider({ read });
+  const view = viewAt(11, GENOA);
+  assert.deepEqual(await tags(p.rings(view)), await tags(p.lines(view)));
+  await tags(p.rings(view));
+  assert.equal(warn.mock.callCount(), 1);
+  assert.match(warn.mock.calls[0].arguments[0], /`rings` is deprecated, use `lines`/);
+});
+
 test('a view with metresPerPixel still draws, warning once', async () => {
   const { read } = source(sites());
   const p = provider({ read });
@@ -198,7 +225,7 @@ test('a view with metresPerPixel still draws, warning once', async () => {
   console.warn = (m) => warnings.push(m);
   try {
     assert.equal(zoomOf(old), zoomOf(viewAt(11, GENOA)));
-    assert.deepEqual(await tags(p.rings(old)), await tags(p.rings(viewAt(11, GENOA))));
+    assert.deepEqual(await tags(p.lines(old)), await tags(p.lines(viewAt(11, GENOA))));
     assert.equal(await p.loaded(old), true);
     // `resolution` wins when both are given, without a warning
     zoomOf({ ...old, resolution: 1e9 });
@@ -212,7 +239,7 @@ test('a view with metresPerPixel still draws, warning once', async () => {
 test('land yields every ring of every polygon', async () => {
   const files = { ...sites(), 'data/ne-land-50m.geojson': coarse };
   const { read } = source(files);
-  const rings = await tags(provider({ read, kind: 'land' }).rings(viewAt(11, GENOA)));
+  const rings = await tags(provider({ read, kind: 'land' }).lines(viewAt(11, GENOA)));
   assert.deepEqual(rings, ['h 8_44', 'h 8_44', 'h 9_44', 'h 9_44']);
 });
 
@@ -265,7 +292,7 @@ test('features of the coastline are LineStrings', async () => {
   assert.deepEqual([...new Set(fs.map((f) => f.geometry.type))], ['LineString']);
 });
 
-test('polygons give each polygon as outer ring then holes; rings still flatten them', async () => {
+test('polygons give each polygon as outer ring then holes; lines flattens them', async () => {
   const { read } = source(withLake());
   const p = provider({ read });
   const polys = await collect(p.polygons(viewAt(11, GENOA), 'land'));
@@ -273,7 +300,7 @@ test('polygons give each polygon as outer ring then holes; rings still flatten t
     polys[0].map((r) => r[0][2]),
     ['outer', 'lake'],
   );
-  assert.deepEqual(await tags(p.rings(viewAt(11, GENOA), 'land')), [
+  assert.deepEqual(await tags(p.lines(viewAt(11, GENOA), 'land')), [
     'outer',
     'lake',
     'h 9_44',
@@ -300,7 +327,7 @@ test('a whole file is read into Features, a MultiPolygon split into polygons', a
   const view = viewAt(5, GENOA);
   assert.equal((await collect(p.features(view, 'land')))[0].geometry.type, 'MultiPolygon');
   assert.equal((await collect(p.polygons(view, 'land'))).length, 2);
-  assert.equal((await collect(p.rings(view, 'land'))).length, 3);
+  assert.equal((await collect(p.lines(view, 'land'))).length, 3);
 });
 
 test('an unknown layer is refused', async () => {
@@ -321,10 +348,10 @@ test('kind still picks the default layer, and warns once', async () => {
   try {
     const land = provider({ read, kind: 'land' });
     const coast = provider({ read, kind: 'coast' });
-    assert.deepEqual(await collect(land.rings(view)), await collect(plain.rings(view, 'land')));
+    assert.deepEqual(await collect(land.lines(view)), await collect(plain.lines(view, 'land')));
     assert.deepEqual(
-      await collect(coast.rings(view)),
-      await collect(plain.rings(view, 'coastline')),
+      await collect(coast.lines(view)),
+      await collect(plain.lines(view, 'coastline')),
     );
   } finally {
     console.warn = warn;
@@ -357,7 +384,7 @@ test('lakes read c.land of a lake cell, keep islands as holes, and yield Polygon
     polys[0].map((r) => r[0][2]),
     ['shore', 'island'],
   );
-  assert.equal((await collect(p.rings(view, 'lakes'))).length, 2);
+  assert.equal((await collect(p.lines(view, 'lakes'))).length, 2);
 });
 
 test('water reads the { rivers, lakes } cell: LineStrings and Polygons, in that order', async () => {
@@ -403,7 +430,7 @@ test('water reads the { rivers, lakes } cell: LineStrings and Polygons, in that 
     polys[0].map((r) => r[0][2]),
     ['shore', 'island'],
   );
-  assert.equal((await collect(p.rings(view, 'water'))).length, 3);
+  assert.equal((await collect(p.lines(view, 'water'))).length, 3);
 });
 
 // A closed square ring from (x0, y0) to (x1, y1).
