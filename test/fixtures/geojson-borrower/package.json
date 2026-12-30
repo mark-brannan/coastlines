@@ -1,0 +1,11 @@
+{
+  "name": "geojson-borrower",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "signalk-node-server-plugin"
+  ],
+  "signalk-plugin-enabled-by-default": true
+}
