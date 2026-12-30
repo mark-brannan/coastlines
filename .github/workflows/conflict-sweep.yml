@@ -6,8 +6,6 @@ name: Conflict sweep
 on:
   push:
     # Every branch, so a conflict made by pushing to a branch is caught at
-    # once. Mergify's queue branches are its own.
-    # Every branch, so a conflict made by pushing to a branch is caught at
     # once. Mergify's queue branches are its own; Dependabot's runs get no secrets.
     branches: ['**', '!mergify/**', '!dependabot/**']
   workflow_dispatch:
