@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.16-alpha.0](https://github.com/mark-brannan/coastlines/compare/v0.0.15-alpha.0...v0.0.16-alpha.0) (2026-12-26)
+
+
+### Added
+
+* **provider:** rename rings() to lines() ([#79](https://github.com/mark-brannan/coastlines/issues/79)) ([3ca305e](https://github.com/mark-brannan/coastlines/commit/3ca305e3c32d863dd7065a6f8c8f1f4537ff27e7))
+
 ## [0.0.15-alpha.0](https://github.com/mark-brannan/coastlines/compare/v0.0.14-alpha.0...v0.0.15-alpha.0) (2026-12-25)
 
 
