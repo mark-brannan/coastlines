@@ -102,3 +102,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261224t031021z
 - rings() warns when called, not on first iteration, as held and cost do tracePath in lib/draw.js keeps its rings parameter: private, outside this change Undo: revert ([#79](https://github.com/mark-brannan/coastlines/pull/79))
+
+### 20261230t071328z
+- geojson type: plugins start an id with their own plugin id; coastlines keeps ne- (a proposal, no id changed) geojson type: each plugin sets its own size line; a reader tests the body's type geojson provider: ENOENT only for an id it does not serve, not for a missing file geojson provider: limit, zoom and distance stay unapplied and the page says so Undo: edit docs/geojson-resource-type.md, or one line in lib/plugin.js ([#82](https://github.com/mark-brannan/coastlines/pull/82))
