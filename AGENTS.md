@@ -1,0 +1,30 @@
+# AGENTS.md
+
+coastlines ships Natural Earth geography, plus GSHHG high-resolution land, as
+an npm package: the published files, sha256-pinned, with a Signal K resource
+provider plugin.
+
+- `manifest.json`: the pins (source file, bytes, sha256) for every file.
+- `catalogue.json`, `charts.json`, `styles/`: bands, charts and their styles.
+- `lib/`: the catalogue, provider, plugin and cell cutter.
+- `scripts/`: sync, the Pages demo build and the README generators.
+- `demo/`: the GitHub Pages map. `test/`: the tests.
+- `data/`, `cache/`, `geo/`: fetched or built by sync, never committed.
+
+```shell
+npm test                # passes offline; per-file tests skip without data/
+npm run sync            # fetch, verify and cut the cells (~2 min, 6 GB heap)
+npm run format:check    # needs npm install
+npm run build:pages     # the demo, into _site/
+npm run build:readme    # after a manifest change: the README table
+npm run build:sheet     # after a manifest change: docs/layers.png
+```
+
+Node `^20.19.0 || >=22.12.0`. The data is never edited here; a wrong shape is
+a Natural Earth issue. A change to a published file's bytes is at least a
+minor version. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+CI also calls shared workflows from
+[mark-brannan/.github](https://github.com/mark-brannan/.github). A pull request
+is titled `type(area): summary`, which release-please reads from the squash
+commit.
