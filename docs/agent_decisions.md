@@ -108,3 +108,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261231t080557z
 - AGENTS.md: an agent merges main into a PR branch, overriding CONTRIBUTING.md's rebase line Undo: revert the AGENTS.md commit ([#84](https://github.com/mark-brannan/coastlines/pull/84))
+
+### 20261231t080606z
+- cut the minor-version sentence from AGENTS.md; release-please is always-bump-patch Undo: restore the sentence ([#84](https://github.com/mark-brannan/coastlines/pull/84))
