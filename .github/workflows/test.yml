@@ -51,7 +51,9 @@ jobs:
           # missing or disagrees with its pin.
           restore-keys: data-
       - run: npm run sync
-      - run: npm run coverage
+      - run: |
+          v=$(node -p "require('./package.json').devDependencies.c8")
+          npx --yes --package "c8@$v" -- npm run coverage
       # On main too: main's report at a PR's merge base is what the total's delta is measured against.
       - uses: actions/upload-artifact@v7.0.2
         with:

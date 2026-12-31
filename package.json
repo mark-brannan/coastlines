@@ -21,7 +21,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "coverage": "npx --yes c8@12.0.0 --all --reporter=text-summary --reporter=cobertura --include=\"lib/**/*.js\" --include=\"demo/**/*.js\" --include=\"scripts/**/*.mjs\" node --test",
+    "coverage": "c8 --all --reporter=text-summary --reporter=cobertura --include=\"lib/**/*.js\" --include=\"demo/**/*.js\" --include=\"scripts/**/*.mjs\" node --test",
     "sync": "node --max-old-space-size=6144 scripts/sync.mjs",
     "sync:check": "node --max-old-space-size=6144 scripts/sync.mjs --check",
     "sync:refresh": "node --max-old-space-size=6144 scripts/sync.mjs --refresh",
@@ -33,6 +33,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "c8": "12.0.0",
     "@napi-rs/canvas": "^1.0.11",
     "prettier": "3.10.3"
   },
