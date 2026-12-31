@@ -17,12 +17,14 @@ npm run sync            # fetch, verify and cut the cells (~2 min, 6 GB heap)
 npm run format:check    # needs npm install
 npm run build:pages     # the demo, into _site/
 npm run build:readme    # after a manifest change: the README table
-npm run build:sheet     # after a manifest change: docs/layers.png
+npm run build:sheet     # after a manifest change: docs/layers.png (needs npm install)
 ```
 
-Node `^20.19.0 || >=22.12.0`. The data is never edited here; a wrong shape is
-a Natural Earth issue. A change to a published file's bytes is at least a
-minor version. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Node `^20.19.0 || >=22.12.0`. Published files ship unchanged; a wrong shape in
+one is its upstream's issue (Natural Earth or GSHHG). The cells sync cuts into
+`geo/` are modified here, by `lib/cut.js`; a wrong cell is a bug here. A change
+to a published file's bytes is at least a minor version. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 CI also calls shared workflows from
 [mark-brannan/.github](https://github.com/mark-brannan/.github). A pull request
