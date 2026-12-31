@@ -22,9 +22,10 @@ npm run build:sheet     # after a manifest change: docs/layers.png (needs npm in
 
 Node `^20.19.0 || >=22.12.0`. Published files ship unchanged; a wrong shape in
 one is its upstream's issue (Natural Earth or GSHHG). The cells sync cuts into
-`geo/` are modified here, by `lib/cut.js`; a wrong cell is a bug here. A change
-to a published file's bytes is at least a minor version. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+`geo/` are modified here, by `lib/cut.js`; a wrong cell is a bug here. See
+[CONTRIBUTING.md](CONTRIBUTING.md); its "rebase onto
+`main`" is for human contributors, and an agent merges `main` into a PR branch
+instead.
 
 CI also calls shared workflows from
 [mark-brannan/.github](https://github.com/mark-brannan/.github). A pull request
