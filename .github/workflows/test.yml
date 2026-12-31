@@ -51,7 +51,13 @@ jobs:
           # missing or disagrees with its pin.
           restore-keys: data-
       - run: npm run sync
-      - run: npm test
+      - run: npm run coverage
+      # On main too: main's report at a PR's merge base is what the total's delta is measured against.
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage
+          path: coverage/cobertura-coverage.xml
+          retention-days: 90
       # Design §2e (R4): the package stays under 50 MB packed.
       - run: npm pack --dry-run --json | node -e "const [p] = JSON.parse(require('fs').readFileSync(0, 'utf8')); console.log((p.size / 1048576).toFixed(1) + ' MB packed, ' + (p.unpackedSize / 1048576).toFixed(1) + ' MB unpacked'); if (p.size > 50 * 1048576) process.exit(1)"
 
@@ -79,6 +85,19 @@ jobs:
       contents: read
       pull-requests: write
     uses: mark-brannan/.github/.github/workflows/complexity.yml@main
+
+  # Of the lines a pull request changes, the share the tests hit; the total's
+  # move against main's report at the merge base. A measurement, not a gate,
+  # so it stays out of ci-gate's needs.
+  coverage:
+    needs: sync
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    uses: mark-brannan/.github/.github/workflows/coverage.yml@main
+    with:
+      report: cobertura-coverage.xml
 
   # The single required status check, shared across repositories: the
   # `gate` job of mark-brannan/.github's reusable ci-gate workflow, which fails
