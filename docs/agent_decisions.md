@@ -105,3 +105,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261230t071328z
 - geojson type: plugins start an id with their own plugin id; coastlines keeps ne- (a proposal, no id changed) geojson type: each plugin sets its own size line; a reader tests the body's type geojson provider: ENOENT only for an id it does not serve, not for a missing file geojson provider: limit, zoom and distance stay unapplied and the page says so Undo: edit docs/geojson-resource-type.md, or one line in lib/plugin.js ([#82](https://github.com/mark-brannan/coastlines/pull/82))
+
+### 20261231t080557z
+- AGENTS.md: an agent merges main into a PR branch, overriding CONTRIBUTING.md's rebase line Undo: revert the AGENTS.md commit ([#84](https://github.com/mark-brannan/coastlines/pull/84))
