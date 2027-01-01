@@ -19,10 +19,11 @@ for (const file of [
   'demo/index.html',
   'demo/map.js',
   'demo/lazy-charts.js',
+  'lib/geojson-part.js',
   'charts.json',
   'manifest.json',
 ]) {
-  await cp(new URL(file, root), new URL(file.replace(/^demo\//, ''), site));
+  await cp(new URL(file, root), new URL(file.replace(/^(demo|lib)\//, ''), site));
 }
 let bytes = 0;
 const ids = new Set(charts.flatMap((chart) => chart.layers.map((layer) => layer.id)));

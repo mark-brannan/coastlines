@@ -6,7 +6,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
-import plugin, { BODY_CAP, fileUrl, geojsonMethods, served, streamFile } from '../lib/plugin.js';
+import plugin, {
+  BODY_CAP,
+  CHART_ID,
+  STYLE_URL,
+  chartStyle,
+  chartsMethods,
+  fileUrl,
+  geojsonMethods,
+  served,
+  streamFile,
+} from '../lib/plugin.js';
 import packageEntry from '../lib/index.js';
 import { find, localUrl } from '../lib/catalogue.js';
 
@@ -78,19 +88,22 @@ test('the package is a Signal K plugin, enabled with nothing to configure', () =
   assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], 'no runtime dependencies');
 });
 
-test('start registers one read-only geojson provider; stop leaves nothing to undo', () => {
+test('start registers the geojson and charts providers; stop leaves nothing to undo', () => {
   const registered = [];
   const instance = plugin({ registerResourceProvider: (p) => registered.push(p) });
   assert.equal(instance.id, 'coastlines');
   instance.start({});
-  assert.equal(registered.length, 1);
-  assert.equal(registered[0].type, 'geojson');
-  for (const method of ['listResources', 'getResource', 'setResource', 'deleteResource'])
-    assert.equal(typeof registered[0].methods[method], 'function', method);
+  assert.deepEqual(
+    registered.map((p) => p.type),
+    ['geojson', 'charts'],
+  );
+  for (const { type, methods } of registered)
+    for (const method of ['listResources', 'getResource', 'setResource', 'deleteResource'])
+      assert.equal(typeof methods[method], 'function', `${type} ${method}`);
   instance.stop();
 });
 
-test('the streamed route is registered readonly where the server offers router.access', () => {
+test('the routes are registered readonly where the server offers router.access', () => {
   const routes = [];
   const levels = [];
   plugin({}).registerWithRouter({
@@ -103,17 +116,20 @@ test('the streamed route is registered readonly where the server offers router.a
   assert.deepEqual(levels, ['readonly']);
   assert.deepEqual(
     routes.map((r) => [r.path, r.level]),
-    [['/geojson/:id', 'readonly']],
+    [
+      ['/geojson/:id', 'readonly'],
+      ['/charts/ne-50m/style.json', 'readonly'],
+    ],
   );
-  assert.equal(typeof routes[0].handler, 'function');
+  for (const { path, handler } of routes) assert.equal(typeof handler, 'function', path);
 });
 
-test('below signalk-server 2.38.0, with no router.access, the route falls back to a plain get', () => {
+test('below signalk-server 2.38.0, with no router.access, the routes fall back to a plain get', () => {
   const routes = [];
   plugin({}).registerWithRouter({ get: (path, handler) => routes.push({ path, handler }) });
   assert.deepEqual(
     routes.map((r) => r.path),
-    ['/geojson/:id'],
+    ['/geojson/:id', '/charts/ne-50m/style.json'],
   );
   assert.equal(fileUrl(SMALL), `/plugins/coastlines/geojson/${SMALL}`);
 });
@@ -288,6 +304,55 @@ test('the streamed route reports a stat fault other than a missing file as itsel
     const text = await res.text();
     assert.match(text, /unreadable: ENOTDIR/);
     assert.doesNotMatch(text, /not synced/);
+  } finally {
+    await close();
+  }
+});
+
+test('the charts list is one map-style chart, and its id reads back the same entry', async () => {
+  const methods = chartsMethods();
+  const list = await methods.listResources({});
+  assert.deepEqual(Object.keys(list), [CHART_ID]);
+  assert.match(CHART_ID, /^[A-Za-z0-9_-]{8,}$/, "signalk-server's rule for a chart id");
+  assert.equal(list[CHART_ID].type, 'mapstyleJSON');
+  assert.equal(list[CHART_ID].url, STYLE_URL);
+  assert.deepEqual(await methods.getResource(CHART_ID), list[CHART_ID]);
+  assert.equal(await methods.getResource(CHART_ID, 'url'), STYLE_URL);
+});
+
+test('the charts provider rejects ids that are not its own, and every write', async () => {
+  const methods = chartsMethods();
+  for (const id of ['ne-50m', 'someone-elses-chart'])
+    await assert.rejects(methods.getResource(id), { code: 'ENOENT' }, id);
+  await assert.rejects(methods.getResource(CHART_ID, 'constructor'), /no constructor/);
+  await assert.rejects(methods.setResource(CHART_ID, {}), /read-only/);
+  await assert.rejects(methods.deleteResource(CHART_ID), /read-only/);
+});
+
+test('the chart style draws only from GeoJSON files this plugin streams, no tiles', () => {
+  const { sources, layers } = chartStyle();
+  const streamed = new Set(served().map((entry) => fileUrl(entry.id)));
+  for (const [id, source] of Object.entries(sources)) {
+    assert.equal(source.type, 'geojson', id);
+    assert.ok(streamed.has(source.data), source.data);
+  }
+  assert.ok(Object.values(sources).some((s) => s.data === fileUrl('ne-coastline-50m')));
+  for (const layer of layers) {
+    assert.ok(layer.source in sources, layer.id);
+    assert.equal(layer['source-layer'], undefined, `${layer.id}: GeoJSON sources have no layers`);
+    assert.equal(layer.maxzoom, 7, `${layer.id} stops at the end of the chart's range`);
+  }
+});
+
+test('the style route answers with the chart style as JSON', async () => {
+  const routes = {};
+  plugin({}).registerWithRouter({ get: (path, handler) => (routes[path] = handler) });
+  const { base, close } = await serve(routes['/charts/ne-50m/style.json']);
+  try {
+    const res = await fetch(`${base}/style.json`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('content-type'), 'application/json');
+    assert.deepEqual(await res.json(), chartStyle());
   } finally {
     await close();
   }
