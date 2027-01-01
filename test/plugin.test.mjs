@@ -317,7 +317,19 @@ test('the charts list is one map-style chart, and its id reads back the same ent
   assert.equal(list[CHART_ID].type, 'mapstyleJSON');
   assert.equal(list[CHART_ID].url, STYLE_URL);
   assert.deepEqual(await methods.getResource(CHART_ID), list[CHART_ID]);
-  assert.equal(await methods.getResource(CHART_ID, 'url'), STYLE_URL);
+});
+
+test("one property of the chart survives the server's merge of every provider's answer", async () => {
+  for (const [property, expected] of [
+    ['url', STYLE_URL],
+    ['maxzoom', 7],
+    ['scale', 50_000_000],
+  ]) {
+    const merged = Object.assign({}, await chartsMethods().getResource(CHART_ID, property));
+    assert.equal(merged.value, expected, property);
+    assert.equal(merged.$source, 'coastlines');
+    assert.ok(Date.parse(merged.timestamp), property);
+  }
 });
 
 test('the charts provider rejects ids that are not its own, and every write', async () => {
