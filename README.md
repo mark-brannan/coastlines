@@ -207,8 +207,8 @@ warns once. Name the layer on each call instead.
 A plotter does not want 38 files; it wants a basemap to tick. `charts.json`
 groups the files into three charts, each at one scale, and gives every layer
 its zoom range. `styles/<chart>.json` is a Mapbox style, hand-written, one
-per chart; the demo draws it over GeoJSON sources, and the plugin will serve
-it over tiles cut at request time.
+per chart; the demo and the plugin's `coastlines-ne-50m` chart draw it over GeoJSON
+sources, and tiles cut at request time are still to come.
 
 | chart | layers | zooms | for |
 | --- | --- | --- | --- |
