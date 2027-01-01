@@ -168,6 +168,37 @@ test('an id this package does not serve is rejected, never answered empty', asyn
   await assert.rejects(methods.getResource('gshhg-land-h'), /not a coastlines id/);
 });
 
+test('only an id this package does not serve rejects as ENOENT; a listed one it cannot read does not', async () => {
+  const methods = geojsonMethods({ root: await fixtureRoot() });
+  await assert.rejects(methods.getResource('no-such-id'), { code: 'ENOENT' });
+  for (const listed of ['ne-coastline-50m', SHORT])
+    await assert.rejects(methods.getResource(listed), (error) => error.code === undefined, listed);
+});
+
+test('listResources keeps the layers whose extent touches the bbox', async () => {
+  const SHELVES = 'ne-antarctic-ice-shelves-polys-50m'; // south of 64.8° S, every longitude
+  const BORDERS = 'ne-admin-0-boundary-lines-land-50m'; // 141.0° W to 145.9° E
+  const cases = [
+    // bbox, shelves listed, borders listed
+    [[-10, -10, 10, 10], false, true],
+    [[-10, -80, 10, -70], true, false],
+    [[170, -10, -170, 10], false, false], // across the antimeridian, clear of the borders
+    [[140, -10, -170, 10], false, true], // across it, touching them in the west
+    [[170, -10, 230, 10], false, true], // the same crossing written past 180
+    ['-10,-10,10,10', false, true],
+  ];
+  for (const [bbox, shelves, borders] of cases) {
+    const list = await geojsonMethods().listResources({ bbox });
+    assert.equal(SHELVES in list, shelves, `${SHELVES} in ${bbox}`);
+    assert.equal(BORDERS in list, borders, `${BORDERS} in ${bbox}`);
+  }
+});
+
+test('a bbox that is not four numbers, south first, rejects', async () => {
+  for (const bbox of ['here', [1, 2, 3], [0, 10, 1, -10], [0, 0, 1, null], 5])
+    await assert.rejects(geojsonMethods().listResources({ bbox }), /bbox/, JSON.stringify(bbox));
+});
+
 test('a body whose file is not synced rejects without naming the install path', async () => {
   const methods = geojsonMethods({ root: await fixtureRoot() });
   await assert.rejects(methods.getResource('ne-coastline-50m'), (error) => {
