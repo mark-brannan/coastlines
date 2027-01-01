@@ -3,7 +3,8 @@
 // replaced with a GeoJSON source per layer, which is the only change, so what
 // the page shows is the style as authored. A chart joins the map, and its files
 // are fetched, the first time it is ticked.
-import { geojsonPart, lazyCharts } from './lazy-charts.js';
+import { geojsonPart } from './geojson-part.js';
+import { lazyCharts } from './lazy-charts.js';
 
 const charts = await (await fetch('charts.json')).json();
 const DEFAULT_ON = new Set(['ne-50m']);

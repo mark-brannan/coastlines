@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { charts } from '../lib/charts.js';
-import { geojsonPart, lazyCharts } from '../demo/lazy-charts.js';
+import { geojsonPart } from '../lib/geojson-part.js';
+import { lazyCharts } from '../demo/lazy-charts.js';
 
 // The Pages demo fetches a chart's GeoJSON only once the chart is ticked: a
 // GeoJSON source loads its file when added, hidden or not. A fake map records

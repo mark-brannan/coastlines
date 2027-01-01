@@ -2,19 +2,6 @@
 // GeoJSON source fetches its whole file the moment it is added, hidden or not,
 // so a chart left unticked costs nothing until someone ticks it.
 
-/** A chart's style, its one vector source replaced with a GeoJSON source per layer. */
-export function geojsonPart(chart, style) {
-  const sources = {};
-  const layers = style.layers.map((layer) => {
-    const cut = chart.layers.find((entry) => entry.name === layer['source-layer']);
-    const source = `${chart.id}:${cut.id}`;
-    sources[source] = { type: 'geojson', data: `data/${cut.id}.geojson` };
-    const { 'source-layer': _dropped, ...rest } = layer;
-    return { ...rest, id: `${chart.id}:${layer.id}`, source };
-  });
-  return { sources, layers };
-}
-
 /**
  * `show(chart, visible)` for a map: the first show of a chart loads its part and
  * adds its sources and layers, under any chart later in `charts` already there,

@@ -41,7 +41,7 @@ the three default charts, drawn with the styles the plugin will serve.
 ```mermaid
 flowchart LR
   NE[(Natural Earth v5.1.2<br>pinned, sha256-checked)] -->|npm run sync| C[coastlines<br>manifest + data/]
-  C -->|charts: tiles cut on request| F[Freeboard, any plotter]
+  C -->|charts: a map style over the files| F[Freeboard-SK]
   C -->|charts| D[distance-to-shore,<br>routing, grounding]
   C -->|geojson: the file| S[space-weather, polar views]
   C -->|geojson, in-process| P[other plugins:<br>time zone, courtesy flag]
@@ -52,8 +52,15 @@ Installed on a Signal K server, the package is a plugin, on by default:
 whose `url` streams it; that route checks only the file's length against the pin and trusts
 the sync-time hash check for the rest. A plugin that wants to read these layers, or serve its own
 beside them, needs only [the `geojson` resource type](docs/geojson-resource-type.md), a draft.
-The `charts` face is the next work item; the design is
-written up in [#17](https://github.com/mark-brannan/coastlines/issues/17).
+
+It also lists one chart, `coastlines-ne-50m`, a map style over the same files with no tiles to cut.
+Tick it in Freeboard-SK's chart list and the world draws with no internet, up to zoom 8; closer in
+the 50m shore is too coarse to show. With security on, signalk-server before 2.38.0 draws it only for
+an administrator. Freeboard puts a newly found chart on top, so drag it below any you already had.
+It is an outline, not a chart to navigate by. Tiles for other plotters are still to come; the
+design is written up in [#17](https://github.com/mark-brannan/coastlines/issues/17).
+
+![Freeboard-SK 3.6.2 with no internet and only this chart ticked](docs/freeboard.png)
 
 ## The catalogue
 
@@ -200,8 +207,8 @@ warns once. Name the layer on each call instead.
 A plotter does not want 38 files; it wants a basemap to tick. `charts.json`
 groups the files into three charts, each at one scale, and gives every layer
 its zoom range. `styles/<chart>.json` is a Mapbox style, hand-written, one
-per chart; the demo draws it over GeoJSON sources, and the plugin will serve
-it over tiles cut at request time.
+per chart; the demo and the plugin's `coastlines-ne-50m` chart draw it over GeoJSON
+sources, and tiles cut at request time are still to come.
 
 | chart | layers | zooms | for |
 | --- | --- | --- | --- |
