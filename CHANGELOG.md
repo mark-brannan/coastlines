@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.17-alpha.0](https://github.com/mark-brannan/coastlines/compare/v0.0.16-alpha.0...v0.0.17-alpha.0) (2027-01-01)
+
+
+### Added
+
+* **plugin:** define the geojson resource type ([#82](https://github.com/mark-brannan/coastlines/issues/82)) ([0787fc7](https://github.com/mark-brannan/coastlines/commit/0787fc7eb20129ec5d203ab3f75fc5dfcbcd1dae))
+
 ## [0.0.16-alpha.0](https://github.com/mark-brannan/coastlines/compare/v0.0.15-alpha.0...v0.0.16-alpha.0) (2026-12-26)
 
 
