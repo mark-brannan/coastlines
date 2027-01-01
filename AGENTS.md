@@ -15,9 +15,9 @@ provider plugin.
 npm test                # passes offline; per-file tests skip without data/
 npm run sync            # fetch, verify and cut the cells (~2 min, 6 GB heap)
 npm run format:check    # needs npm install
-npm run build:pages     # the demo, into _site/
+npm run build:pages     # the demo, into _site/ (needs sync)
 npm run build:readme    # after a manifest change: the README table
-npm run build:sheet     # after a manifest change: docs/layers.png (needs npm install)
+npm run build:sheet     # after a manifest change: docs/layers.png (needs npm install, sync)
 ```
 
 Node `^20.19.0 || >=22.12.0`. Published files ship unchanged; a wrong shape in
