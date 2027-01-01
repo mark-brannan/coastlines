@@ -111,3 +111,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261231t080606z
 - cut the minor-version sentence from AGENTS.md; release-please is always-bump-patch Undo: restore the sentence ([#84](https://github.com/mark-brannan/coastlines/pull/84))
+
+### 20270101t134247z
+- chart id coastlines-ne-50m, one chart only, nothing drawn past Freeboard zoom 8, 'not for navigation' in its name Undo: one constant in lib/plugin.js, free until released ([#87](https://github.com/mark-brannan/coastlines/pull/87))
