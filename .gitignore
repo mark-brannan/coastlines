@@ -10,3 +10,6 @@ package-lock.json
 /cache/
 # Built by `npm run sync` (lib/cut.js), never committed
 /geo/
+
+# Coverage report
+coverage/
